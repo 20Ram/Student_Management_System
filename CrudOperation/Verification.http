@@ -1,0 +1,21 @@
+@baseUrl = http://localhost:5000
+@adminToken = replace-with-admin-token
+@studentToken = replace-with-student-token
+
+### Teacher record IDs for assignment picker
+GET {{baseUrl}}/api/Admin/teacher-records
+Authorization: Bearer {{adminToken}}
+
+### Profile includes studentId for document uploads
+GET {{baseUrl}}/api/Students/student-profile
+Authorization: Bearer {{studentToken}}
+
+### Academic fields cannot be changed by a student (400)
+PUT {{baseUrl}}/api/Students/Update-student
+Authorization: Bearer {{studentToken}}
+Content-Type: application/json
+
+{ "marks": 100 }
+
+### Protected document requires authorization (401)
+GET {{baseUrl}}/api/Document/1/download

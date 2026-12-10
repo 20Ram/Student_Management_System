@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+
+# .NET Build Results
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio user files
+.suo
+.user
+.userosscache
+.sln.docstates
+ 

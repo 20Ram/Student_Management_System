@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/TestResults/
+**/coverage/
+.nuget/
+**/.env
+**/.env.*
+!**/.env.example
+
+.obj/
+**/uploads/

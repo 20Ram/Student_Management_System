@@ -1,0 +1,22 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudOperation", "CrudOperation\CrudOperation.csproj", "{5D72DEBF-29C9-4BC2-AF35-A85A95471C19}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrudOperation.Tests", "CrudOperation.Tests\CrudOperation.Tests.csproj", "{8D89E820-88F6-447E-BEF7-9A53C754E3EC}"
+EndProject
+Global
+    GlobalSection(SolutionConfigurationPlatforms) = preSolution
+        Debug|Any CPU = Debug|Any CPU
+        Release|Any CPU = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(ProjectConfigurationPlatforms) = postSolution
+        {5D72DEBF-29C9-4BC2-AF35-A85A95471C19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {5D72DEBF-29C9-4BC2-AF35-A85A95471C19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {5D72DEBF-29C9-4BC2-AF35-A85A95471C19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {5D72DEBF-29C9-4BC2-AF35-A85A95471C19}.Release|Any CPU.Build.0 = Release|Any CPU
+        {8D89E820-88F6-447E-BEF7-9A53C754E3EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {8D89E820-88F6-447E-BEF7-9A53C754E3EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {8D89E820-88F6-447E-BEF7-9A53C754E3EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {8D89E820-88F6-447E-BEF7-9A53C754E3EC}.Release|Any CPU.Build.0 = Release|Any CPU
+    EndGlobalSection
+EndGlobal
