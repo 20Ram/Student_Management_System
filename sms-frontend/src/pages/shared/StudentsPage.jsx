@@ -3,19 +3,19 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Eye, FileText, Mail, Pencil, Plus, Search } from 'lucide-react';
 import { clearLookup, fetchStudents, lookupStudent, selectStudentList, selectStudentLookup } from '../../features/students/studentSlice';
-import { useAuth } from '../../hooks/useAuth';
-import { useDebounce } from '../../hooks/useDebounce';
-import { Card, CardHeader } from '../../components/common/Card';
-import Button from '../../components/common/Button';
-import Alert from '../../components/common/Alert';
-import DataTable from '../../components/tables/DataTable';
-import AssignedStudents from '../../components/tables/AssignedStudents';
-import Pagination from '../../components/common/Pagination';
+import { useAuth } from '../../shared/hooks/useAuth';
+import { useDebounce } from '../../shared/hooks/useDebounce';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Button from '../../shared/components/ui/Button';
+import Alert from '../../shared/components/feedback/Alert';
+import DataTable from '../../shared/components/ui/DataTable';
+import AssignedStudents from '../../shared/components/ui/AssignedStudents';
+import Pagination from '../../shared/components/ui/Pagination';
 import CreateStudentModal from '../../components/modals/CreateStudentModal';
 import EditStudentModal from '../../components/modals/EditStudentModal';
 import StudentDetailModal from '../../components/modals/StudentDetailModal';
-import { ROLES } from '../../utils/constants';
-import { EMAIL_PATTERN, formatNumber } from '../../utils/format';
+import { ROLES } from '../../shared/utils/constants';
+import { EMAIL_PATTERN, formatNumber } from '../../shared/utils/format';
  
 export default function StudentsPage() {
   const dispatch = useDispatch();
@@ -85,23 +85,23 @@ export default function StudentsPage() {
   if (detail?.mode === 'row') {
     detailStudent = { ...detail.row, idLabel: 'Student ID' };
   } else if (detail?.mode === 'lookup' && lookup.data) {
-    // GET /api/Teacher/student -> { student: { id, name, email, roll }, students: { age, course, marks } }
+    // GET /api/Teacher/student -> { student: { id, name, email, roll }, students: { age, marks } }
     const { student, students } = lookup.data;
-    detailStudent = { id: student?.id, idLabel: 'User ID', name: student?.name, email: student?.email, age: students?.age, course: students?.course, marks: students?.marks };
+    detailStudent = { id: student?.id, idLabel: 'User ID', name: student?.name, email: student?.email, age: students?.age, marks: students?.marks };
   }
 
   const columns = [
     { key: 'name', header: 'Name', sortKey: 'name', render: (s) => <span className="font-medium text-slate-900">{s.name}</span> },
     { key: 'email', header: 'Email', sortKey: 'email' },
-    { key: 'course', header: 'Course', render: (s) => s.course || '-' },
+    ...(isAdmin ? [{ key: 'course', header: 'Course', render: (s) => s.course || '-' }] : []),
     { key: 'age', header: 'Age', sortKey: 'age', className: 'tabular-nums' },
-    { key: 'marks', header: 'Marks', sortKey: 'marks', className: 'tabular-nums', render: (s) => formatNumber(s.marks, 1) },
+    ...((isAdmin || isTeacher) ? [{ key: 'marks', header: 'Marks', sortKey: 'marks', className: 'tabular-nums', render: (s) => formatNumber(s.marks, 1) }] : []),
     {
       key: 'actions', header: <span className="sr-only">Actions</span>, className: 'text-right',
       render: (s) => (
         <div className="flex justify-end gap-1.5">
           <Button size="sm" variant="secondary" icon={Eye} aria-label={`View ${s.name}`} onClick={() => (isTeacher ? runLookup(s.email) : setDetail({ mode: 'row', row: s }))}>View</Button>
-          {isTeacher && <Button size="sm" variant="secondary" icon={Pencil} aria-label={`Edit ${s.name}`} onClick={() => setEditing(s)}>Edit</Button>}
+          {(isAdmin || isTeacher) && <Button size="sm" variant="secondary" icon={Pencil} aria-label={`Edit ${s.name}`} onClick={() => setEditing(s)}>Edit</Button>}
           <Button size="sm" variant="ghost" icon={FileText} aria-label={`Documents for ${s.name}`} onClick={() => openDocuments(s)}>Documents</Button>
         </div>
       ),
@@ -114,7 +114,7 @@ export default function StudentsPage() {
     <div className="space-y-4">
       {isTeacher && (
         <div role="tablist" aria-label="Which students" className="inline-flex w-full rounded-lg border border-slate-200 bg-white p-1 shadow-sm sm:w-auto">
-          {[['all', 'All students'], ['mine', 'My students']].map(([id, label]) => (
+          {[['all', 'Assigned students'], ['mine', 'My students']].map(([id, label]) => (
             <button key={id} type="button" role="tab" aria-selected={view === id} onClick={() => setView(id)}
               className={`flex-1 rounded-md px-4 py-1.5 text-sm font-medium transition-colors sm:flex-none ${view === id ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
               {label}
@@ -137,7 +137,7 @@ export default function StudentsPage() {
       )}
 
       {isTeacher && view === 'mine' ? (
-        <AssignedStudents onView={runLookup} onDocuments={(email) => openDocuments({ email })} />
+        <AssignedStudents reloadKey={reloadKey} onView={runLookup} onEdit={(u) => setEditing(u)} onDocuments={(email) => openDocuments({ email })} />
       ) : (
       <Card>
         <CardHeader
@@ -148,7 +148,7 @@ export default function StudentsPage() {
               <div className="relative">
                 <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" aria-hidden="true" />
                 <label htmlFor="student-search" className="sr-only">Search students</label>
-                <input id="student-search" className="field-input !pl-8" placeholder="Name, email or course" value={search} onChange={(e) => setSearch(e.target.value)} />
+                <input id="student-search" className="field-input !pl-8" placeholder={isTeacher ? 'Name or email' : 'Name, email or course'} value={search} onChange={(e) => setSearch(e.target.value)} />
               </div>
               {isAdmin && <Button icon={Plus} onClick={() => setCreating(true)}>Create student</Button>}
             </>

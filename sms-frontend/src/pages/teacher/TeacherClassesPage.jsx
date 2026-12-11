@@ -2,12 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { BookOpen, ExternalLink, GraduationCap, Layers } from 'lucide-react';
-import { fetchMyTeaching, selectMyTeaching } from '../../features/academic/academicSlice';
-import { Card, CardHeader } from '../../components/common/Card';
-import Button from '../../components/common/Button';
-import StatCard from '../../components/common/StatCard';
-import SearchInput from '../../components/common/SearchInput';
-import DataTable from '../../components/tables/DataTable';
+import { fetchMyTeaching, selectMyTeaching } from '../../features/academics/academicSlice';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Button from '../../shared/components/ui/Button';
+import StatCard from '../../shared/components/ui/StatCard';
+import SearchInput from '../../shared/components/ui/SearchInput';
+import DataTable from '../../shared/components/ui/DataTable';
 
 /** GET /api/my/teaching: the subjects this teacher is assigned to, with the class each belongs to. */
 export default function TeacherClassesPage() {
@@ -28,12 +28,11 @@ export default function TeacherClassesPage() {
 
   const rows = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return items.filter((a) => !q || `${a.subjectCode} ${a.subjectName} ${a.courseName} ${a.academicYear}`.toLowerCase().includes(q));
+    return items.filter((a) => !q || `${a.subjectCode} ${a.subjectName} ${a.section} ${a.academicYear}`.toLowerCase().includes(q));
   }, [items, search]);
 
   const columns = [
     { key: 'subjectName', header: 'Subject', render: (a) => <div><p className="font-medium text-slate-900">{a.subjectName}</p><p className="text-xs text-slate-500">{a.subjectCode} · {a.credits} credit{a.credits === 1 ? '' : 's'}</p></div> },
-    { key: 'courseName', header: 'Course' },
     { key: 'semester', header: 'Semester', className: 'tabular-nums' },
     { key: 'section', header: 'Section' },
     { key: 'academicYear', header: 'Academic year', className: 'whitespace-nowrap' },
@@ -59,7 +58,7 @@ export default function TeacherClassesPage() {
         <CardHeader
           title="Subjects I teach"
           description="Open a class to see its students and the other teachers in it."
-          actions={<SearchInput id="teach-search" label="Search subjects" value={search} onChange={setSearch} placeholder="Subject, course or year" />}
+          actions={<SearchInput id="teach-search" label="Search subjects" value={search} onChange={setSearch} placeholder="Subject, section or year" />}
         />
         <DataTable
           caption="Subjects I teach"

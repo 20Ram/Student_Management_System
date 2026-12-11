@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { attendanceApi } from '../../api/attendanceApi';
-import { classApi, myApi } from '../../api/academicApi';
-import { useAuth } from '../../hooks/useAuth';
-import { ROLES } from '../../utils/constants';
-import { Card, CardHeader } from '../../components/common/Card';
-import Alert from '../../components/common/Alert';
-import EmptyState from '../../components/common/EmptyState';
-import Button from '../../components/common/Button';
-import StatCard from '../../components/common/StatCard';
+import { attendanceApi } from '../../services/api/attendanceApi';
+import { classApi, myApi } from '../../services/api/academicApi';
+import { useAuth } from '../../shared/hooks/useAuth';
+import { ROLES } from '../../shared/utils/constants';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Alert from '../../shared/components/feedback/Alert';
+import EmptyState from '../../shared/components/ui/EmptyState';
+import Button from '../../shared/components/ui/Button';
+import StatCard from '../../shared/components/ui/StatCard';
 import { CalendarCheck, Check, X } from 'lucide-react';
 
 // The API validates attendance against the institution timezone, not the
@@ -24,7 +24,7 @@ const institutionToday = () => {
   return `${values.year}-${values.month}-${values.day}`;
 };
 const classLabel = (cls) =>
-  `${cls.courseName} · Semester ${cls.semester}, ${cls.section} · ${cls.academicYear}`;
+  [cls.courseName, `Semester ${cls.semester}, ${cls.section}`, cls.academicYear].filter(Boolean).join(' · ');
 
 export default function AttendancePage() {
   const { role } = useAuth();

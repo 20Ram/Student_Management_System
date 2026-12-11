@@ -2,18 +2,18 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ExternalLink, Pencil, Plus, PowerOff } from 'lucide-react';
-import { fetchClasses, fetchCourses, selectClasses, selectCourses } from '../../features/academic/academicSlice';
-import { classApi } from '../../api/academicApi';
-import { normalizeError } from '../../utils/errors';
-import { classLabel } from '../../utils/format';
-import { useToast } from '../../hooks/useToast';
-import { Card, CardHeader } from '../../components/common/Card';
-import Button from '../../components/common/Button';
-import { ActiveBadge } from '../../components/common/Badge';
-import SearchInput, { CheckboxToggle } from '../../components/common/SearchInput';
-import DataTable from '../../components/tables/DataTable';
+import { fetchClasses, fetchCourses, selectClasses, selectCourses } from '../../features/academics/academicSlice';
+import { classApi } from '../../services/api/academicApi';
+import { normalizeError } from '../../shared/utils/errors';
+import { classLabel } from '../../shared/utils/format';
+import { useToast } from '../../shared/hooks/useToast';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Button from '../../shared/components/ui/Button';
+import { ActiveBadge } from '../../shared/components/ui/Badge';
+import SearchInput, { CheckboxToggle } from '../../shared/components/ui/SearchInput';
+import DataTable from '../../shared/components/ui/DataTable';
 import ClassModal from '../../components/modals/ClassModal';
-import ConfirmDialog from '../../components/modals/ConfirmDialog';
+import ConfirmDialog from '../../shared/components/feedback/ConfirmDialog';
 
 export default function AdminClassesPage() {
   const dispatch = useDispatch();
@@ -74,6 +74,7 @@ export default function AdminClassesPage() {
     { key: 'section', header: 'Section' },
     { key: 'academicYear', header: 'Academic year', className: 'whitespace-nowrap' },
     { key: 'studentCount', header: 'Students', className: 'tabular-nums' },
+    { key: 'capacity', header: 'Capacity', render: (c) => c.capacity ?? 'Unlimited' },
     { key: 'isActive', header: 'Status', render: (c) => <ActiveBadge active={c.isActive} /> },
     {
       key: 'actions', header: <span className="sr-only">Actions</span>, className: 'text-right',

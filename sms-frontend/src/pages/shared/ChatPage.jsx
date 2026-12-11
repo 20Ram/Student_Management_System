@@ -1,5 +1,5 @@
-import { Card } from '../../components/common/Card';
-import ChatPanel from '../../components/chat/ChatPanel';
+import { Card } from '../../shared/components/ui/Card';
+import ChatPanel from '../../shared/components/chat/ChatPanel';
 
 export default function ChatPage() {
   return (

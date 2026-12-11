@@ -2,16 +2,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import FormModal from './FormModal';
-import SelectField from '../forms/SelectField';
-import TextField from '../forms/TextField';
-import Alert from '../common/Alert';
-import { assignmentApi } from '../../api/academicApi';
+import SelectField from '../../shared/components/ui/SelectField';
+import TextField from '../../shared/components/ui/TextField';
+import Alert from '../../shared/components/feedback/Alert';
+import { assignmentApi } from '../../services/api/academicApi';
 import {
   fetchAssignments, fetchSubjects, fetchTeacherRecords, selectAssignments, selectSubjects, selectTeacherRecords,
-} from '../../features/academic/academicSlice';
-import { applyFieldErrors, normalizeError } from '../../utils/errors';
-import { numberRule } from '../../utils/validation';
-import { useToast } from '../../hooks/useToast';
+} from '../../features/academics/academicSlice';
+import { applyFieldErrors, normalizeError } from '../../shared/utils/errors';
+import { numberRule } from '../../shared/utils/validation';
+import { useToast } from '../../shared/hooks/useToast';
 
 const FIELD_MAP = { teacherid: 'teacherId', subjectid: 'subjectId' };
 const MANUAL = '__manual__';

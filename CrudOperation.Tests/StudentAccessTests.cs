@@ -1,11 +1,12 @@
 using System;
 using System.Threading.Tasks;
-using CrudOperation.Data;
-using CrudOperation.Models;
-using CrudOperation.Service;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 
+using CrudOperation.Application.DTOs.Common;
+using CrudOperation.Application.Services.Students;
+using CrudOperation.Domain.Entities;
+using CrudOperation.Infrastructure.Persistence;
 namespace CrudOperation.Tests;
 
 public class StudentAccessTests
@@ -41,7 +42,7 @@ public class StudentAccessTests
         db.TeacherAssignments.Add(new TeacherAssignment { TeacherId = teacher.Id, Teacher = teacher, SubjectId = subject.Id, Subject = subject });
         await db.SaveChangesAsync();
 
-        var result = await new StudentService(db).GetStudentsAsync(new DTOs.PaginationQueryDto { PageSize = 1 }, teacherUser.Id);
+        var result = await new StudentService(db).GetStudentsAsync(new PaginationQueryDto { PageSize = 1 }, teacherUser.Id);
 
         Assert.Equal(1, result.TotalRecord);
         Assert.Single(result.Data);

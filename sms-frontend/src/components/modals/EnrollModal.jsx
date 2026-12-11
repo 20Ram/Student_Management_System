@@ -2,15 +2,15 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import FormModal from './FormModal';
-import SelectField from '../forms/SelectField';
-import Alert from '../common/Alert';
-import { enrollmentApi } from '../../api/academicApi';
-import { fetchClasses, selectClasses } from '../../features/academic/academicSlice';
+import SelectField from '../../shared/components/ui/SelectField';
+import Alert from '../../shared/components/feedback/Alert';
+import { enrollmentApi } from '../../services/api/academicApi';
+import { fetchClasses, selectClasses } from '../../features/academics/academicSlice';
 import { fetchStudentOptions, selectStudentOptions } from '../../features/students/studentSlice';
-import { applyFieldErrors, normalizeError } from '../../utils/errors';
-import { classLabel } from '../../utils/format';
-import { useDebounce } from '../../hooks/useDebounce';
-import { useToast } from '../../hooks/useToast';
+import { applyFieldErrors, normalizeError } from '../../shared/utils/errors';
+import { classLabel } from '../../shared/utils/format';
+import { useDebounce } from '../../shared/hooks/useDebounce';
+import { useToast } from '../../shared/hooks/useToast';
 
 const FIELD_MAP = { studentid: 'studentId', classid: 'classId' };
 

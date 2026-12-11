@@ -1,6 +1,6 @@
 import Modal from './Modal';
-import Button from '../common/Button';
-import Alert from '../common/Alert';
+import Button from '../../shared/components/ui/Button';
+import Alert from '../../shared/components/feedback/Alert';
 
 /**
  * Modal wrapper for a react-hook-form form: footer buttons, server error banner and the

@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { apiThunk, addAsyncCases } from '../../app/asyncHelpers';
-import { feeApi } from '../../api/feeApi';
+import { feeApi } from '../../services/api/feeApi';
 
 // Student: GET /api/fees/my
 export const fetchMyFees = apiThunk('fees/fetchMine', (_a, { signal }) => feeApi.mine(signal));

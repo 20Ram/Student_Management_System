@@ -2,15 +2,15 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { BookOpen, CalendarDays, GraduationCap, Layers, Users } from 'lucide-react';
-import { fetchMyAcademics, selectMyAcademics } from '../../features/academic/academicSlice';
-import { formatUtcDateTime } from '../../utils/format';
-import { Card, CardHeader } from '../../components/common/Card';
-import Alert from '../../components/common/Alert';
-import Button from '../../components/common/Button';
-import EmptyState from '../../components/common/EmptyState';
-import StatCard from '../../components/common/StatCard';
-import { PageSpinner } from '../../components/common/Skeleton';
-import DataTable from '../../components/tables/DataTable';
+import { fetchMyAcademics, selectMyAcademics } from '../../features/academics/academicSlice';
+import { formatUtcDateTime } from '../../shared/utils/format';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Alert from '../../shared/components/feedback/Alert';
+import Button from '../../shared/components/ui/Button';
+import EmptyState from '../../shared/components/ui/EmptyState';
+import StatCard from '../../shared/components/ui/StatCard';
+import { PageSpinner } from '../../shared/components/ui/Skeleton';
+import DataTable from '../../shared/components/ui/DataTable';
 
 /** GET /api/my/academics: the student's current class and its subjects. */
 export default function StudentAcademicsPage() {

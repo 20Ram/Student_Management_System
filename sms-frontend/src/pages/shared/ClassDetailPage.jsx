@@ -2,26 +2,27 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, BookOpen, GraduationCap, Pencil, Plus, UserMinus, UserPlus, X } from 'lucide-react';
-import { clearClassDetail, fetchClassDetail, selectClassDetail } from '../../features/academic/academicSlice';
-import { assignmentApi, enrollmentApi } from '../../api/academicApi';
-import { useAuth } from '../../hooks/useAuth';
-import { useToast } from '../../hooks/useToast';
-import { normalizeError } from '../../utils/errors';
-import { ROLES } from '../../utils/constants';
-import { classLabel, formatNumber, formatUtcDateTime } from '../../utils/format';
-import { Card } from '../../components/common/Card';
-import Alert from '../../components/common/Alert';
-import Button from '../../components/common/Button';
-import { ActiveBadge } from '../../components/common/Badge';
-import Tabs from '../../components/common/Tabs';
-import StatCard from '../../components/common/StatCard';
-import { PageSpinner } from '../../components/common/Skeleton';
-import DataTable from '../../components/tables/DataTable';
+import { clearClassDetail, fetchClassDetail, selectClassDetail } from '../../features/academics/academicSlice';
+import { assignmentApi, enrollmentApi } from '../../services/api/academicApi';
+import { useAuth } from '../../shared/hooks/useAuth';
+import { useToast } from '../../shared/hooks/useToast';
+import { normalizeError } from '../../shared/utils/errors';
+import { ROLES } from '../../shared/utils/constants';
+import { classLabel, formatNumber, formatUtcDateTime } from '../../shared/utils/format';
+import { Card } from '../../shared/components/ui/Card';
+import Alert from '../../shared/components/feedback/Alert';
+import Button from '../../shared/components/ui/Button';
+import { ActiveBadge } from '../../shared/components/ui/Badge';
+import Tabs from '../../shared/components/ui/Tabs';
+import StatCard from '../../shared/components/ui/StatCard';
+import { PageSpinner } from '../../shared/components/ui/Skeleton';
+import DataTable from '../../shared/components/ui/DataTable';
 import ClassModal from '../../components/modals/ClassModal';
 import SubjectModal from '../../components/modals/SubjectModal';
 import EnrollModal from '../../components/modals/EnrollModal';
 import AssignTeacherModal from '../../components/modals/AssignTeacherModal';
-import ConfirmDialog from '../../components/modals/ConfirmDialog';
+import EditStudentModal from '../../components/modals/EditStudentModal';
+import ConfirmDialog from '../../shared/components/feedback/ConfirmDialog';
 
 /**
  * One class: who is in it and what is taught. Used at /admin/classes/:id and /teacher/classes/:id.
@@ -45,6 +46,7 @@ export default function ClassDetailPage() {
   const [assignFor, setAssignFor] = useState(null);
   const [removeStudent, setRemoveStudent] = useState(null);
   const [removeAssignment, setRemoveAssignment] = useState(null);
+  const [editingStudent, setEditingStudent] = useState(null);
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(() => dispatch(fetchClassDetail({ id: classId, isAdmin })), [dispatch, classId, isAdmin]);
@@ -101,16 +103,17 @@ export default function ClassDetailPage() {
     { key: 'age', header: 'Age', className: 'tabular-nums' },
     { key: 'marks', header: 'Marks', className: 'tabular-nums', render: (s) => formatNumber(s.marks, 1) },
     { key: 'enrolledAt', header: 'Enrolled', className: 'whitespace-nowrap', render: (s) => formatUtcDateTime(s.enrolledAt) },
-    ...(isAdmin
-      ? [{
-          key: 'actions', header: <span className="sr-only">Actions</span>, className: 'text-right',
-          render: (s) => (
-            <div className="flex justify-end">
-              <Button size="sm" variant="ghost" icon={UserMinus} className="text-red-700 hover:bg-red-50" disabled={!enrollmentByStudent.has(s.studentId)} onClick={() => setRemoveStudent(s)} aria-label={`Remove ${s.name} from this class`}>Remove</Button>
-            </div>
-          ),
-        }]
-      : []),
+    {
+      key: 'actions', header: <span className="sr-only">Actions</span>, className: 'text-right',
+      render: (s) => (
+        <div className="flex justify-end gap-1.5">
+          <Button size="sm" variant="secondary" icon={Pencil} onClick={() => setEditingStudent({ id: s.studentId, name: s.name, email: s.email, age: s.age, marks: s.marks })} aria-label={`Edit ${s.name}`}>Edit</Button>
+          {isAdmin && (
+            <Button size="sm" variant="ghost" icon={UserMinus} className="text-red-700 hover:bg-red-50" disabled={!enrollmentByStudent.has(s.studentId)} onClick={() => setRemoveStudent(s)} aria-label={`Remove ${s.name} from this class`}>Remove</Button>
+          )}
+        </div>
+      ),
+    },
   ];
 
   const subjectColumns = [
@@ -158,11 +161,14 @@ export default function ClassDetailPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-semibold sm:text-2xl">{cls.courseName}</h2>
+              <h2 className="text-xl font-semibold sm:text-2xl">
+                {isAdmin && cls.courseName ? cls.courseName : `Semester ${cls.semester} · Section ${cls.section}`}
+              </h2>
               <ActiveBadge active={cls.isActive} />
             </div>
             <p className="mt-1 text-sm text-slate-600">
-              Semester {cls.semester} · Section {cls.section} · {cls.academicYear} <span className="text-slate-400">· {cls.courseCode}</span>
+              {isAdmin && cls.courseName ? `Semester ${cls.semester} · Section ${cls.section} · ` : ''}{cls.academicYear}
+              {isAdmin && cls.courseCode && <span className="text-slate-400"> · {cls.courseCode}</span>}
             </p>
           </div>
           {isAdmin && cls.isActive && (
@@ -249,6 +255,7 @@ export default function ClassDetailPage() {
           </ConfirmDialog>
         </>
       )}
+      <EditStudentModal student={editingStudent} onClose={() => setEditingStudent(null)} onSaved={load} />
     </div>
   );
 }

@@ -7,10 +7,10 @@ import documentReducer from '../features/documents/documentSlice';
 import chatReducer from '../features/chatbot/chatSlice';
 import feeReducer from '../features/fees/feeSlice';
 import paymentReducer from '../features/payments/paymentSlice';
-import academicReducer from '../features/academic/academicSlice';
+import academicReducer from '../features/academics/academicSlice';
 import notificationsReducer from '../features/notifications/notificationsSlice';
-import { setUnauthorizedHandler } from '../api/axiosInstance';
-import { saveSession, savePending } from '../utils/session';
+import { setUnauthorizedHandler } from '../services/httpClient';
+import { saveSession, savePending } from '../shared/utils/session';
 import { pushToast } from '../features/notifications/notificationsSlice';
 
 const appReducer = combineReducers({

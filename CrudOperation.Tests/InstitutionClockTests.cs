@@ -1,9 +1,10 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
-using CrudOperation.Service;
 using Microsoft.Extensions.Configuration;
 using Xunit;
 
+using CrudOperation.Application.Services.Common;
+using CrudOperation.Domain.Entities;
 namespace CrudOperation.Tests;
 
 public class InstitutionClockTests

@@ -5,6 +5,8 @@ This is the implementation baseline for the Classter-comparable scope. The repos
 | Reference capability | Current status | Evidence / next acceptance test |
 | --- | --- | --- |
 | Authentication, OTP, JWT, role access | Implemented and regression-tested | Registration, OTP expiry/single-use, disabled-account rejection, and role boundaries |
+| Registration catalog and placement | Implemented for Student/Teacher | Active courses, eligible classes, class subjects, capacity and configured departments are server-controlled. One eligible class is automatic; multiple requires explicit class; no eligible class becomes admin placement pending |
+| Teacher approval | Implemented | Verified self-registered teachers remain blocked from teacher-only endpoints until Admin approval; department does not create assignments |
 | Unified student record | Partial | User/Student mirror name/email; profile endpoint exists. Add guardian/contact and a single authorized profile aggregate |
 | Admissions | Missing | Submit application with required documents; review; approve/reject; convert exactly once to an enrolled student |
 | Academic structure | Implemented | Courses, classes, subjects, enrollments, teacher assignments and access checks |

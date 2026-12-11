@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RefreshCw } from 'lucide-react';
-import { fetchAuditLogs, selectAuditLogs } from '../../features/academic/academicSlice';
-import { formatUtcDateTime } from '../../utils/format';
-import { Card, CardHeader } from '../../components/common/Card';
-import Button from '../../components/common/Button';
-import Badge from '../../components/common/Badge';
-import SearchInput from '../../components/common/SearchInput';
-import DataTable from '../../components/tables/DataTable';
+import { fetchAuditLogs, selectAuditLogs } from '../../features/academics/academicSlice';
+import { formatUtcDateTime } from '../../shared/utils/format';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Button from '../../shared/components/ui/Button';
+import Badge from '../../shared/components/ui/Badge';
+import SearchInput from '../../shared/components/ui/SearchInput';
+import DataTable from '../../shared/components/ui/DataTable';
 
 const LIMITS = [50, 100, 200, 500];
 

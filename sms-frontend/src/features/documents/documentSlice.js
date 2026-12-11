@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { apiThunk, addAsyncCases } from '../../app/asyncHelpers';
-import { documentApi } from '../../api/documentApi';
+import { documentApi } from '../../services/api/documentApi';
 
 export const fetchDocuments = apiThunk('documents/fetchList', (params, { signal }) =>
   documentApi.list(params, signal)

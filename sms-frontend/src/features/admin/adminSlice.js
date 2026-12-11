@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { apiThunk, addAsyncCases, notWhileLoading } from '../../app/asyncHelpers';
-import { adminApi } from '../../api/adminApi';
+import { adminApi } from '../../services/api/adminApi';
 
 export const fetchAdminDashboard = apiThunk(
   'admin/fetchDashboard',

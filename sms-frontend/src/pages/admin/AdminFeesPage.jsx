@@ -4,17 +4,17 @@ import { ChevronLeft, ChevronRight, Plus, Trash2 } from 'lucide-react';
 import { deleteFee, fetchAdminFees, selectAdminFees } from '../../features/fees/feeSlice';
 import { fetchPaymentHistory, selectPaymentHistory, syncPayment } from '../../features/payments/paymentSlice';
 import { fetchStudentOptions, selectStudentOptions } from '../../features/students/studentSlice';
-import { useDebounce } from '../../hooks/useDebounce';
-import { useToast } from '../../hooks/useToast';
-import { formatCurrency, formatDate } from '../../utils/format';
-import { Card, CardHeader } from '../../components/common/Card';
-import Button from '../../components/common/Button';
-import Alert from '../../components/common/Alert';
-import DataTable from '../../components/tables/DataTable';
-import ConfirmDialog from '../../components/modals/ConfirmDialog';
+import { useDebounce } from '../../shared/hooks/useDebounce';
+import { useToast } from '../../shared/hooks/useToast';
+import { formatCurrency, formatDate } from '../../shared/utils/format';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Button from '../../shared/components/ui/Button';
+import Alert from '../../shared/components/feedback/Alert';
+import DataTable from '../../shared/components/ui/DataTable';
+import ConfirmDialog from '../../shared/components/feedback/ConfirmDialog';
 import CreateFeeModal from '../../components/modals/CreateFeeModal';
-import { FeeStatusBadge } from '../../components/payments/StatusBadges';
-import PaymentHistoryTable from '../../components/payments/PaymentHistoryTable';
+import { FeeStatusBadge } from '../../shared/components/payments/StatusBadges';
+import PaymentHistoryTable from '../../shared/components/payments/PaymentHistoryTable';
 
 const PAGE_SIZE = 20;
 const STATUS_OPTIONS = [

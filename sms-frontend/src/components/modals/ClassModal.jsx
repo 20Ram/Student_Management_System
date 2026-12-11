@@ -2,21 +2,22 @@ import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import FormModal from './FormModal';
-import TextField from '../forms/TextField';
-import SelectField from '../forms/SelectField';
-import { classApi } from '../../api/academicApi';
-import { fetchCourses, selectCourses } from '../../features/academic/academicSlice';
-import { applyFieldErrors, normalizeError } from '../../utils/errors';
-import { academicYearRule, numberRule, requiredText } from '../../utils/validation';
-import { currentAcademicYear } from '../../utils/format';
-import { useToast } from '../../hooks/useToast';
+import TextField from '../../shared/components/ui/TextField';
+import SelectField from '../../shared/components/ui/SelectField';
+import { classApi } from '../../services/api/academicApi';
+import { fetchCourses, selectCourses } from '../../features/academics/academicSlice';
+import { applyFieldErrors, normalizeError } from '../../shared/utils/errors';
+import { academicYearRule, numberRule, requiredText } from '../../shared/utils/validation';
+import { currentAcademicYear } from '../../shared/utils/format';
+import { useToast } from '../../shared/hooks/useToast';
 
-const FIELD_MAP = { courseid: 'courseId', semester: 'semester', section: 'section', academicyear: 'academicYear' };
+const FIELD_MAP = { courseid: 'courseId', semester: 'semester', section: 'section', academicyear: 'academicYear', capacity: 'capacity' };
 const toForm = (c, courseId) => ({
   courseId: c ? String(c.courseId) : courseId ? String(courseId) : '',
   semester: c?.semester ?? '',
   section: c?.section ?? 'A',
   academicYear: c?.academicYear ?? currentAcademicYear(),
+  capacity: c?.capacity ?? '',
 });
 
 /** Create (POST /api/Classes) or edit (PUT /api/Classes/{id}) a class. The course of an existing class can't change. */
@@ -46,7 +47,7 @@ export default function ClassModal({ open, cls, defaultCourseId, onClose, onSave
 
   const onSubmit = async (v) => {
     setServerError(null);
-    const body = { semester: Number(v.semester), section: v.section.trim(), academicYear: v.academicYear.trim() };
+    const body = { semester: Number(v.semester), section: v.section.trim(), academicYear: v.academicYear.trim(), capacity: v.capacity === '' ? null : Number(v.capacity) };
     try {
       if (editing) await classApi.update(cls.id, body);
       else await classApi.create({ courseId: Number(v.courseId), ...body });
@@ -86,7 +87,7 @@ export default function ClassModal({ open, cls, defaultCourseId, onClose, onSave
           {...register('courseId', { required: 'Choose a course' })}
         />
       )}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-4">
         <TextField label="Semester" type="number" inputMode="numeric" required
           hint={maxSemester ? `1 to ${maxSemester}` : '1 to 20'} error={errors.semester?.message}
           {...register('semester', numberRule({ label: 'Semester', min: 1, max: maxSemester ?? 20 }))} />
@@ -94,6 +95,8 @@ export default function ClassModal({ open, cls, defaultCourseId, onClose, onSave
           {...register('section', { ...requiredText('Section'), maxLength: { value: 10, message: 'At most 10 characters' } })} />
         <TextField label="Academic year" required placeholder="2025-2026" error={errors.academicYear?.message}
           {...register('academicYear', academicYearRule)} />
+        <TextField label="Capacity" type="number" min="1" hint="Blank means unlimited" error={errors.capacity?.message}
+          {...register('capacity', numberRule({ label: 'Capacity', min: 1, max: 100000, required: false }))} />
       </div>
     </FormModal>
   );

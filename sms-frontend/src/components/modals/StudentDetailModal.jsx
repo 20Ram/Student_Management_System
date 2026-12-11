@@ -1,8 +1,8 @@
 import Modal from './Modal';
-import Button from '../common/Button';
-import Alert from '../common/Alert';
-import { PageSpinner } from '../common/Skeleton';
-import { formatNumber } from '../../utils/format';
+import Button from '../../shared/components/ui/Button';
+import Alert from '../../shared/components/feedback/Alert';
+import { PageSpinner } from '../../shared/components/ui/Skeleton';
+import { formatNumber } from '../../shared/utils/format';
 
 function Row({ label, value }) {
   return (
@@ -28,9 +28,9 @@ export default function StudentDetailModal({ open, onClose, student, loading, er
         <dl className="divide-y divide-slate-100">
           <Row label="Name" value={student.name} />
           <Row label="Email" value={student.email} />
-          <Row label="Course" value={student.course} />
-          <Row label="Age" value={student.age} />
-          <Row label="Marks" value={formatNumber(student.marks, 2)} />
+          {student.course !== undefined && <Row label="Course" value={student.course} />}
+          <Row label="Age" value={student.age > 0 ? student.age : '-'} />
+          {student.marks !== undefined && <Row label="Marks" value={formatNumber(student.marks, 2)} />}
           {student.id != null && <Row label={student.idLabel ?? 'ID'} value={student.id} />}
         </dl>
       )}

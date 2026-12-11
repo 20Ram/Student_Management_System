@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import FormModal from './FormModal';
-import TextField from '../forms/TextField';
-import { courseApi } from '../../api/academicApi';
-import { applyFieldErrors, normalizeError } from '../../utils/errors';
-import { numberRule, requiredText } from '../../utils/validation';
-import { useToast } from '../../hooks/useToast';
+import TextField from '../../shared/components/ui/TextField';
+import { courseApi } from '../../services/api/academicApi';
+import { applyFieldErrors, normalizeError } from '../../shared/utils/errors';
+import { numberRule, requiredText } from '../../shared/utils/validation';
+import { useToast } from '../../shared/hooks/useToast';
 
 const FIELD_MAP = { code: 'code', name: 'name', durationyears: 'durationYears' };
 const toForm = (c) => ({ code: c?.code ?? '', name: c?.name ?? '', durationYears: c?.durationYears ?? '' });

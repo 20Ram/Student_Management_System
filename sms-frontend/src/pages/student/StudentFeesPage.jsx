@@ -5,16 +5,16 @@ import { fetchMyFees, selectMyFees } from '../../features/fees/feeSlice';
 import {
   fetchPaymentHistory, selectCheckout, selectPaymentHistory, startPayment, syncPayment,
 } from '../../features/payments/paymentSlice';
-import { useToast } from '../../hooks/useToast';
-import { formatCurrency, formatDate } from '../../utils/format';
-import StatCard from '../../components/common/StatCard';
-import { Card, CardHeader } from '../../components/common/Card';
-import Button from '../../components/common/Button';
-import Alert from '../../components/common/Alert';
-import DataTable from '../../components/tables/DataTable';
-import ConfirmDialog from '../../components/modals/ConfirmDialog';
-import { FeeStatusBadge } from '../../components/payments/StatusBadges';
-import PaymentHistoryTable from '../../components/payments/PaymentHistoryTable';
+import { useToast } from '../../shared/hooks/useToast';
+import { formatCurrency, formatDate } from '../../shared/utils/format';
+import StatCard from '../../shared/components/ui/StatCard';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Button from '../../shared/components/ui/Button';
+import Alert from '../../shared/components/feedback/Alert';
+import DataTable from '../../shared/components/ui/DataTable';
+import ConfirmDialog from '../../shared/components/feedback/ConfirmDialog';
+import { FeeStatusBadge } from '../../shared/components/payments/StatusBadges';
+import PaymentHistoryTable from '../../shared/components/payments/PaymentHistoryTable';
 
 export default function StudentFeesPage() {
   const dispatch = useDispatch();

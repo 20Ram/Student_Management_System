@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { numberRule, moneyRule, academicYearRule, requiredText } from '../utils/validation';
-import { decodeJwt, getTokenExpiry } from '../utils/jwt';
-import { validateDocumentFile, extensionOf, isPreviewable } from '../utils/files';
-import { saveSession, loadSession, getToken, clearSession, savePending, loadPending } from '../utils/session';
-import { normalizeError, applyFieldErrors } from '../utils/errors';
-import { currentAcademicYear, formatBytes, formatNumber, initials } from '../utils/format';
-import { roleHome } from '../utils/constants';
+import { numberRule, moneyRule, academicYearRule, requiredText } from '../shared/utils/validation';
+import { decodeJwt, getTokenExpiry } from '../shared/utils/jwt';
+import { validateDocumentFile, extensionOf, isPreviewable } from '../shared/utils/files';
+import { saveSession, loadSession, getToken, clearSession, savePending, loadPending } from '../shared/utils/session';
+import { normalizeError, applyFieldErrors } from '../shared/utils/errors';
+import { currentAcademicYear, formatBytes, formatNumber, initials } from '../shared/utils/format';
+import { roleHome } from '../shared/utils/constants';
 
 describe('form validation', () => {
   it.each(['', ' ', null, 'abc', 'Infinity', '-1', '121'])('rejects invalid age %s', value => {

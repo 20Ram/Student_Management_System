@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Plus, UserMinus } from 'lucide-react';
-import { fetchAssignments, selectAssignments } from '../../features/academic/academicSlice';
-import { assignmentApi } from '../../api/academicApi';
-import { normalizeError } from '../../utils/errors';
-import { classLabel } from '../../utils/format';
-import { useToast } from '../../hooks/useToast';
-import { Card, CardHeader } from '../../components/common/Card';
-import Button from '../../components/common/Button';
-import SearchInput from '../../components/common/SearchInput';
-import DataTable from '../../components/tables/DataTable';
+import { fetchAssignments, selectAssignments } from '../../features/academics/academicSlice';
+import { assignmentApi } from '../../services/api/academicApi';
+import { normalizeError } from '../../shared/utils/errors';
+import { classLabel } from '../../shared/utils/format';
+import { useToast } from '../../shared/hooks/useToast';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Button from '../../shared/components/ui/Button';
+import SearchInput from '../../shared/components/ui/SearchInput';
+import DataTable from '../../shared/components/ui/DataTable';
 import AssignTeacherModal from '../../components/modals/AssignTeacherModal';
-import ConfirmDialog from '../../components/modals/ConfirmDialog';
+import ConfirmDialog from '../../shared/components/feedback/ConfirmDialog';
 
 export default function AdminAssignmentsPage() {
   const dispatch = useDispatch();

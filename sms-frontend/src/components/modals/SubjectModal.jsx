@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import FormModal from './FormModal';
-import TextField from '../forms/TextField';
-import SelectField from '../forms/SelectField';
-import { subjectApi } from '../../api/academicApi';
-import { fetchClasses, selectClasses } from '../../features/academic/academicSlice';
-import { applyFieldErrors, normalizeError } from '../../utils/errors';
-import { numberRule, requiredText } from '../../utils/validation';
-import { classLabel } from '../../utils/format';
-import { useToast } from '../../hooks/useToast';
+import TextField from '../../shared/components/ui/TextField';
+import SelectField from '../../shared/components/ui/SelectField';
+import { subjectApi } from '../../services/api/academicApi';
+import { fetchClasses, selectClasses } from '../../features/academics/academicSlice';
+import { applyFieldErrors, normalizeError } from '../../shared/utils/errors';
+import { numberRule, requiredText } from '../../shared/utils/validation';
+import { classLabel } from '../../shared/utils/format';
+import { useToast } from '../../shared/hooks/useToast';
 
 const FIELD_MAP = { classid: 'classId', code: 'code', name: 'name', credits: 'credits' };
 const toForm = (s, classId) => ({

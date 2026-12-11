@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { addAsyncCases, idleState } from '../../app/asyncHelpers';
-import { loadSession, loadPending, clearSession } from '../../utils/session';
-import { getTokenExpiry } from '../../utils/jwt';
+import { loadSession, loadPending, clearSession } from '../../shared/utils/session';
+import { getTokenExpiry } from '../../shared/utils/jwt';
 import {
   registerUser,
   verifyRegistrationOtp,

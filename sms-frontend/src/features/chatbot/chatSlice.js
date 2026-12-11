@@ -1,6 +1,6 @@
 import { createSlice, nanoid } from '@reduxjs/toolkit';
 import { apiThunk } from '../../app/asyncHelpers';
-import { chatApi } from '../../api/chatApi';
+import { chatApi } from '../../services/api/chatApi';
 
 // POST /api/Chat/ask { Message, ConversationId? } -> { reply, conversationId }
 // The first reply returns a conversationId; sending it back gives the assistant the last turns as context.

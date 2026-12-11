@@ -1,5 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { normalizeError } from '../utils/errors';
+import { normalizeError } from '../shared/utils/errors';
 
 export function apiThunk(type, call, options) {
   return createAsyncThunk(

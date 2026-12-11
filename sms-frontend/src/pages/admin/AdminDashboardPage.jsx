@@ -8,14 +8,14 @@ import {
 import { fetchAdminDashboard, fetchUsers, selectAdminDashboard, selectUsers } from '../../features/admin/adminSlice';
 import {
   fetchAuditLogs, fetchClasses, fetchCourses, fetchSubjects, selectAuditLogs, selectClasses, selectCourses, selectSubjects,
-} from '../../features/academic/academicSlice';
-import StatCard from '../../components/common/StatCard';
-import { Card, CardHeader } from '../../components/common/Card';
-import Alert from '../../components/common/Alert';
-import Button from '../../components/common/Button';
-import Badge from '../../components/common/Badge';
-import { formatNumber, formatUtcDateTime } from '../../utils/format';
-import { ROLE_VALUES } from '../../utils/constants';
+} from '../../features/academics/academicSlice';
+import StatCard from '../../shared/components/ui/StatCard';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Alert from '../../shared/components/feedback/Alert';
+import Button from '../../shared/components/ui/Button';
+import Badge from '../../shared/components/ui/Badge';
+import { formatNumber, formatUtcDateTime } from '../../shared/utils/format';
+import { ROLE_VALUES } from '../../shared/utils/constants';
 
 const QUICK_LINKS = [
   { to: '/admin/users', label: 'Manage users and roles', icon: Users },

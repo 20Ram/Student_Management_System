@@ -3,10 +3,10 @@ import { render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
-import ProtectedRoute from '../routes/ProtectedRoute';
-import RoleProtectedRoute from '../routes/RoleProtectedRoute';
+import ProtectedRoute from '../app/routes/ProtectedRoute';
+import RoleProtectedRoute from '../app/routes/RoleProtectedRoute';
 import authReducer from '../features/auth/authSlice';
-import { saveSession } from '../utils/session';
+import { saveSession } from '../shared/utils/session';
 
 function renderRoute(auth) {
   const store = configureStore({ reducer: { auth: () => auth } });

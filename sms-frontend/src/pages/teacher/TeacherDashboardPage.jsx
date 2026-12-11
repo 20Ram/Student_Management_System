@@ -1,15 +1,15 @@
 import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { BarChart3, BookOpen, CalendarCheck, FileText, GraduationCap, Layers, UserRound } from 'lucide-react';
+import { BookOpen, CalendarCheck, FileText, GraduationCap, Layers, Percent, UserRound } from 'lucide-react';
 import { fetchTeacherDashboard, selectTeacherDashboard } from '../../features/teachers/teacherSlice';
-import { fetchMyTeaching, selectMyTeaching } from '../../features/academic/academicSlice';
-import { useCurrentUser } from '../../hooks/useCurrentUser';
-import StatCard from '../../components/common/StatCard';
-import { Card, CardHeader } from '../../components/common/Card';
-import Alert from '../../components/common/Alert';
-import Button from '../../components/common/Button';
-import { formatNumber } from '../../utils/format';
+import { fetchMyTeaching, selectMyTeaching } from '../../features/academics/academicSlice';
+import { useCurrentUser } from '../../shared/hooks/useCurrentUser';
+import { formatNumber } from '../../shared/utils/format';
+import StatCard from '../../shared/components/ui/StatCard';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Alert from '../../shared/components/feedback/Alert';
+import Button from '../../shared/components/ui/Button';
 
 const LINK = 'flex items-center gap-2 rounded-md border border-slate-200 p-3 text-sm font-medium text-indigo-700 hover:bg-indigo-50';
 
@@ -36,11 +36,11 @@ export default function TeacherDashboardPage() {
       {dash.status === 'failed' && !d && (
         <Alert type="error" title="Couldn't load the summary" action={<Button size="sm" variant="secondary" onClick={() => dispatch(fetchTeacherDashboard())}>Retry</Button>}>{dash.error}</Alert>
       )}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Subjects I teach" value={teaching.status === 'succeeded' ? mine.subjects : '-'} icon={BookOpen} loading={teachingLoading} />
         <StatCard label="My classes" value={teaching.status === 'succeeded' ? mine.classes : '-'} icon={Layers} loading={teachingLoading} />
-        <StatCard label="All students" value={d?.totalStudent ?? '-'} icon={GraduationCap} loading={loading} hint="Across the school" />
-        <StatCard label="Average marks" value={formatNumber(d?.average_Marks, 1)} icon={BarChart3} loading={loading} hint="Across the school" />
+        <StatCard label="My students" value={d?.totalStudent ?? '-'} icon={GraduationCap} loading={loading} hint="In your assigned classes" />
+        <StatCard label="Average marks" value={d?.average_Marks != null ? formatNumber(d.average_Marks, 1) : '-'} icon={Percent} loading={loading} hint="In your assigned classes" />
       </div>
       <Card>
         <CardHeader title="Where to next" />

@@ -1,20 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
-import { Plus, Search } from 'lucide-react';
+import { Check, Plus, Search } from 'lucide-react';
 import { fetchTeachers, selectTeacherList } from '../../features/teachers/teacherSlice';
-import { Card, CardHeader } from '../../components/common/Card';
-import Button from '../../components/common/Button';
-import Alert from '../../components/common/Alert';
-import DataTable from '../../components/tables/DataTable';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Button from '../../shared/components/ui/Button';
+import DataTable from '../../shared/components/ui/DataTable';
 import CreateTeacherModal from '../../components/modals/CreateTeacherModal';
+import { adminApi } from '../../services/api/adminApi';
+import { useToast } from '../../shared/hooks/useToast';
+import { normalizeError } from '../../shared/utils/errors';
 
 export default function AdminTeachersPage() {
   const dispatch = useDispatch();
   const location = useLocation();
+  const toast = useToast();
   const { items, status, error } = useSelector(selectTeacherList);
   const [search, setSearch] = useState('');
   const [creating, setCreating] = useState(Boolean(location.state?.openCreate));
+  const [busyId, setBusyId] = useState(null);
  
   useEffect(() => { dispatch(fetchTeachers()); }, [dispatch]);
  
@@ -23,15 +27,28 @@ export default function AdminTeachersPage() {
     return items.filter((t) => !q || t.name?.toLowerCase().includes(q) || t.email?.toLowerCase().includes(q));
   }, [items, search]);
 
+  const approve = async (t) => {
+    setBusyId(t.id);
+    try {
+      await adminApi.approveTeacher(t.id);
+      toast.success(`${t.name} was approved.`);
+      dispatch(fetchTeachers());
+    } catch (e) {
+      toast.error(normalizeError(e).message);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   const columns = [
     { key: 'name', header: 'Name', render: (t) => <span className="font-medium text-slate-900">{t.name}</span> },
     { key: 'email', header: 'Email' },
     { key: 'id', header: 'User ID', className: 'tabular-nums text-slate-500' },
+    { key: 'isApproved', header: 'Approval', render: (t) => t.isApproved ? <span className="text-emerald-700">Approved</span> : <Button size="sm" icon={Check} loading={busyId === t.id} onClick={() => approve(t)}>Approve</Button> },
   ];
 
   return (
     <div className="space-y-2">
-      <Alert type="info">The API lists teacher accounts only, so department and age aren't shown here. Teachers can see and edit their own details on their profile page.</Alert>
       <Card>
         <CardHeader
           title="Teachers"

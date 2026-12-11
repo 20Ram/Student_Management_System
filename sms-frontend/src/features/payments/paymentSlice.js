@@ -1,8 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { apiThunk, addAsyncCases } from '../../app/asyncHelpers';
-import { paymentApi } from '../../api/paymentApi';
-import { normalizeError } from '../../utils/errors';
-import { openCheckout } from '../../utils/razorpay';
+import { paymentApi } from '../../services/api/paymentApi';
+import { normalizeError } from '../../shared/utils/errors';
+import { openCheckout } from '../../shared/utils/razorpay';
 
 export const fetchPaymentHistory = apiThunk('payments/fetchHistory', (_a, { signal }) => paymentApi.history(signal));
 

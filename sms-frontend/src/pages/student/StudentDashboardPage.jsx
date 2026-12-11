@@ -3,13 +3,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { BookOpen, Cake, FileText, GraduationCap, MessageSquare, Percent, UserRound, Wallet } from 'lucide-react';
 import { fetchStudentProfile, selectStudentProfile } from '../../features/students/studentSlice';
-import { fetchMyAcademics, selectMyAcademics } from '../../features/academic/academicSlice';
-import { useCurrentUser } from '../../hooks/useCurrentUser';
-import StatCard from '../../components/common/StatCard';
-import { Card, CardHeader } from '../../components/common/Card';
-import Alert from '../../components/common/Alert';
-import Button from '../../components/common/Button';
-import { classLabel, formatNumber } from '../../utils/format';
+import { fetchMyAcademics, selectMyAcademics } from '../../features/academics/academicSlice';
+import { useCurrentUser } from '../../shared/hooks/useCurrentUser';
+import StatCard from '../../shared/components/ui/StatCard';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Alert from '../../shared/components/feedback/Alert';
+import Button from '../../shared/components/ui/Button';
+import { classLabel, formatNumber } from '../../shared/utils/format';
 
 export default function StudentDashboardPage() {
   const dispatch = useDispatch();

@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import Modal from './Modal';
-import Button from '../common/Button';
-import Alert from '../common/Alert';
-import SelectField from '../forms/SelectField';
+import Button from '../../shared/components/ui/Button';
+import Alert from '../../shared/components/feedback/Alert';
+import SelectField from '../../shared/components/ui/SelectField';
 import { changeUserRole } from '../../features/admin/adminSlice';
-import { ROLE_VALUES } from '../../utils/constants';
-import { useToast } from '../../hooks/useToast';
+import { ROLE_VALUES } from '../../shared/utils/constants';
+import { useToast } from '../../shared/hooks/useToast';
 
 /** PUT /api/Admin/change-role/{id} with UpdateRoledto { Roll }. */
 export default function ChangeRoleModal({ user, onClose }) {
@@ -56,8 +56,7 @@ export default function ChangeRoleModal({ user, onClose }) {
         {error && <Alert type="error">{error}</Alert>}
         <SelectField label="Role" value={role} onChange={(e) => setRole(e.target.value)} options={ROLE_VALUES} />
         <Alert type="warning">
-          Changing the role does not create or remove the student or teacher profile. A user switched to a role without a
-          matching profile may see "profile not found" pages.
+          Changing a user&apos;s role creates a missing student or teacher profile automatically and invalidates their current sign-in session.
         </Alert>
       </div>
     </Modal>

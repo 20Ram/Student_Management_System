@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { apiThunk, addAsyncCases, notWhileLoading } from '../../app/asyncHelpers';
-import { adminApi } from '../../api/adminApi';
-import { teacherApi } from '../../api/teacherApi';
+import { adminApi } from '../../services/api/adminApi';
+import { teacherApi } from '../../services/api/teacherApi';
 
 // Admin: teacher accounts (raw users - the API exposes no age/department for them).
 export const fetchTeachers = apiThunk('teachers/fetchList', (_a, { signal }) => adminApi.teachers(signal), {

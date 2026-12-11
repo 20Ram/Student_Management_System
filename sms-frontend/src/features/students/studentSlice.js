@@ -1,8 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { apiThunk, addAsyncCases } from '../../app/asyncHelpers';
-import { adminApi } from '../../api/adminApi';
-import { studentApi } from '../../api/studentApi';
-import { teacherApi } from '../../api/teacherApi';
+import { adminApi } from '../../services/api/adminApi';
+import { studentApi } from '../../services/api/studentApi';
+import { teacherApi } from '../../services/api/teacherApi';
 
 // Admin + Teacher: paginated list. `params` uses the PaginationQueryDto property names.
 export const fetchStudents = apiThunk('students/fetchList', (params, { signal }) =>

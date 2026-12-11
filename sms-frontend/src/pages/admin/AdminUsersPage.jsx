@@ -2,16 +2,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Search, ShieldCheck, Trash2, UserCog } from 'lucide-react';
 import { deleteUser, fetchUsers, selectUsers } from '../../features/admin/adminSlice';
-import { useCurrentUser } from '../../hooks/useCurrentUser';
-import { useToast } from '../../hooks/useToast';
-import { Card, CardHeader } from '../../components/common/Card';
-import Badge, { roleTone } from '../../components/common/Badge';
-import Button from '../../components/common/Button';
-import Alert from '../../components/common/Alert';
-import DataTable from '../../components/tables/DataTable';
+import { useCurrentUser } from '../../shared/hooks/useCurrentUser';
+import { useToast } from '../../shared/hooks/useToast';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Badge, { roleTone } from '../../shared/components/ui/Badge';
+import Button from '../../shared/components/ui/Button';
+import Alert from '../../shared/components/feedback/Alert';
+import DataTable from '../../shared/components/ui/DataTable';
 import ChangeRoleModal from '../../components/modals/ChangeRoleModal';
-import ConfirmDialog from '../../components/modals/ConfirmDialog';
-import { ROLE_VALUES } from '../../utils/constants';
+import ConfirmDialog from '../../shared/components/feedback/ConfirmDialog';
+import { ROLE_VALUES } from '../../shared/utils/constants';
 
 export default function AdminUsersPage() {
   const dispatch = useDispatch();

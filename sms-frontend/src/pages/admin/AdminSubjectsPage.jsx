@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Pencil, Plus, PowerOff, UserPlus } from 'lucide-react';
-import { fetchClasses, fetchSubjects, selectClasses, selectSubjects } from '../../features/academic/academicSlice';
-import { subjectApi } from '../../api/academicApi';
-import { normalizeError } from '../../utils/errors';
-import { classLabel } from '../../utils/format';
-import { useToast } from '../../hooks/useToast';
-import { Card, CardHeader } from '../../components/common/Card';
-import Button from '../../components/common/Button';
-import { ActiveBadge } from '../../components/common/Badge';
-import SearchInput, { CheckboxToggle } from '../../components/common/SearchInput';
-import DataTable from '../../components/tables/DataTable';
+import { fetchClasses, fetchSubjects, selectClasses, selectSubjects } from '../../features/academics/academicSlice';
+import { subjectApi } from '../../services/api/academicApi';
+import { normalizeError } from '../../shared/utils/errors';
+import { classLabel } from '../../shared/utils/format';
+import { useToast } from '../../shared/hooks/useToast';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Button from '../../shared/components/ui/Button';
+import { ActiveBadge } from '../../shared/components/ui/Badge';
+import SearchInput, { CheckboxToggle } from '../../shared/components/ui/SearchInput';
+import DataTable from '../../shared/components/ui/DataTable';
 import SubjectModal from '../../components/modals/SubjectModal';
 import AssignTeacherModal from '../../components/modals/AssignTeacherModal';
-import ConfirmDialog from '../../components/modals/ConfirmDialog';
+import ConfirmDialog from '../../shared/components/feedback/ConfirmDialog';
 
 export default function AdminSubjectsPage() {
   const dispatch = useDispatch();

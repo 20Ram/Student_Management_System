@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
-import { Card, CardHeader } from '../../components/common/Card';
-import Alert from '../../components/common/Alert';
-import Button from '../../components/common/Button';
-import TextField from '../../components/forms/TextField';
-import { PageSpinner } from '../../components/common/Skeleton';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Alert from '../../shared/components/feedback/Alert';
+import Button from '../../shared/components/ui/Button';
+import TextField from '../../shared/components/ui/TextField';
+import { PageSpinner } from '../../shared/components/ui/Skeleton';
 import { fetchStudentProfile, selectStudentProfile, updateStudentProfile } from '../../features/students/studentSlice';
 import { logout, userUpdated } from '../../features/auth/authSlice';
-import { applyFieldErrors } from '../../utils/errors';
-import { emailRules, numberRule, requiredText } from '../../utils/validation';
-import { formatNumber } from '../../utils/format';
-import { useToast } from '../../hooks/useToast';
+import { applyFieldErrors } from '../../shared/utils/errors';
+import { emailRules, numberRule, requiredText } from '../../shared/utils/validation';
+import { formatNumber } from '../../shared/utils/format';
+import { useToast } from '../../shared/hooks/useToast';
 
 const FIELD_MAP = { name: 'name', email: 'email', age: 'age', course: 'course' };
 
@@ -32,18 +32,19 @@ export default function StudentProfilePage() {
 
   const d = profile.data;
   useEffect(() => {
-    if (d) reset({ name: d.name ?? '', email: d.email ?? '', age: d.age ?? '', course: d.course ?? '' });
+    if (d) reset({ name: d.name ?? '', email: d.email ?? '', age: d.age > 0 ? d.age : '', course: d.course ?? '' });
   }, [d, reset]);
 
   const onSubmit = async (v) => {
     setServerError(null);
     const email = v.email.trim();
+    const dto = {
+      Name: v.name.trim(),
+      Email: email,
+    };
+    if (v.age !== '' && v.age != null) dto.Age = Number(v.age);
     try {
-      await dispatch(updateStudentProfile({
-        Name: v.name.trim(),
-        Email: email,
-        Age: Number(v.age),
-      })).unwrap();
+      await dispatch(updateStudentProfile(dto)).unwrap();
 
       if (email.toLowerCase() !== (d.email ?? '').toLowerCase()) {
         // The JWT still carries the old email, so later profile calls would fail. Start fresh.
@@ -72,7 +73,7 @@ export default function StudentProfilePage() {
         <TextField label="Full name" required error={errors.name?.message} {...register('name', requiredText('Name'))} />
         <TextField label="Email" type="email" required error={errors.email?.message} hint="Changing your email signs you out; sign in again with the new address." {...register('email', emailRules)} />
         <div className="grid gap-4 sm:grid-cols-2">
-          <TextField label="Age" type="number" inputMode="numeric" required error={errors.age?.message} {...register('age', numberRule({ label: 'Age', min: 1, max: 120 }))} />
+          <TextField label="Age" type="number" inputMode="numeric" error={errors.age?.message} {...register('age', numberRule({ label: 'Age', min: 1, max: 120, required: false }))} />
           <TextField label="Course" value={d.course ?? ''} readOnly />
         </div>
         <div>

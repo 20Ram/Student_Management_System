@@ -1,18 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Plus, UserMinus } from 'lucide-react';
-import { fetchClasses, fetchEnrollments, selectClasses, selectEnrollments } from '../../features/academic/academicSlice';
-import { enrollmentApi } from '../../api/academicApi';
-import { normalizeError } from '../../utils/errors';
-import { classLabel, formatUtcDateTime } from '../../utils/format';
-import { useToast } from '../../hooks/useToast';
-import { Card, CardHeader } from '../../components/common/Card';
-import Button from '../../components/common/Button';
-import Badge from '../../components/common/Badge';
-import SearchInput, { CheckboxToggle } from '../../components/common/SearchInput';
-import DataTable from '../../components/tables/DataTable';
+import { fetchClasses, fetchEnrollments, selectClasses, selectEnrollments } from '../../features/academics/academicSlice';
+import { enrollmentApi } from '../../services/api/academicApi';
+import { registrationApi } from '../../services/api/registrationApi';
+import { normalizeError } from '../../shared/utils/errors';
+import { classLabel, formatUtcDateTime } from '../../shared/utils/format';
+import { useToast } from '../../shared/hooks/useToast';
+import { Card, CardHeader } from '../../shared/components/ui/Card';
+import Button from '../../shared/components/ui/Button';
+import Badge from '../../shared/components/ui/Badge';
+import SearchInput, { CheckboxToggle } from '../../shared/components/ui/SearchInput';
+import DataTable from '../../shared/components/ui/DataTable';
 import EnrollModal from '../../components/modals/EnrollModal';
-import ConfirmDialog from '../../components/modals/ConfirmDialog';
+import ConfirmDialog from '../../shared/components/feedback/ConfirmDialog';
 
 export default function AdminEnrollmentsPage() {
   const dispatch = useDispatch();
@@ -25,6 +26,19 @@ export default function AdminEnrollmentsPage() {
   const [enrollOpen, setEnrollOpen] = useState(false);
   const [target, setTarget] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState([]);
+  const [pendingStatus, setPendingStatus] = useState('loading');
+  const [pendingClass, setPendingClass] = useState({});
+
+  const loadPending = useCallback(async (signal) => {
+    setPendingStatus('loading');
+    try {
+      setPending(await registrationApi.pending(signal));
+      setPendingStatus('succeeded');
+    } catch (e) {
+      if (e?.code !== 'ERR_CANCELED') setPendingStatus('failed');
+    }
+  }, []);
 
   useEffect(() => {
     const request = dispatch(fetchClasses({}));
@@ -39,6 +53,27 @@ export default function AdminEnrollmentsPage() {
     const request = load();
     return () => request.abort();
   }, [load]);
+  useEffect(() => {
+    const controller = new AbortController();
+    loadPending(controller.signal);
+    return () => controller.abort();
+  }, [loadPending]);
+
+  const placePending = async (application) => {
+    const selectedClass = Number(pendingClass[application.id]);
+    if (!selectedClass) return;
+    setBusy(true);
+    try {
+      await registrationApi.place(application.id, selectedClass);
+      toast.success(`${application.name} was placed successfully.`);
+      await loadPending();
+      load();
+    } catch (e) {
+      toast.error(normalizeError(e).message);
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const rows = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -95,6 +130,27 @@ export default function AdminEnrollmentsPage() {
           </>
         }
       />
+      <div className="border-b border-slate-200 bg-amber-50 px-6 py-4">
+        <div className="mb-3">
+          <h3 className="font-semibold text-slate-900">Pending class placement</h3>
+          <p className="text-sm text-slate-600">Verified students without a unique available class require an administrator decision.</p>
+        </div>
+        {pendingStatus === 'loading' ? <p className="text-sm text-slate-600">Loading pending registrations…</p> : null}
+        {pendingStatus === 'failed' ? <Button size="sm" variant="secondary" onClick={() => loadPending()}>Retry</Button> : null}
+        {pendingStatus === 'succeeded' && pending.length === 0 ? <p className="text-sm text-slate-600">No pending placements.</p> : null}
+        {pending.map((application) => (
+          <div key={application.id} className="mt-3 flex flex-col gap-2 rounded-lg border border-amber-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+            <div><p className="font-medium text-slate-900">{application.name}</p><p className="text-xs text-slate-500">{application.email} · {application.courseName}</p></div>
+            <div className="flex gap-2">
+              <select className="field-input" aria-label={`Class for ${application.name}`} value={pendingClass[application.id] || ''} onChange={(e) => setPendingClass((current) => ({ ...current, [application.id]: e.target.value }))}>
+                <option value="">Select class</option>
+                {classes.items.filter((c) => c.courseId === application.courseId && c.isActive !== false).map((c) => <option key={c.id} value={c.id}>{classLabel(c)}{c.capacity ? ` (${c.capacity} seats)` : ''}</option>)}
+              </select>
+              <Button size="sm" disabled={busy || !pendingClass[application.id]} onClick={() => placePending(application)}>Place</Button>
+            </div>
+          </div>
+        ))}
+      </div>
       <DataTable
         caption="Enrollments"
         columns={columns}
